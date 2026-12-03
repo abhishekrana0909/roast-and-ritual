@@ -72,31 +72,36 @@
   ogInfo.addEventListener('click', e => { const b = e.target.closest('.og-c'); if (b) openModal([b.dataset.id]); });
   showRegion(0, true);
 
-  /* ---------- the menu: four lists, a photo in the middle ---------- */
+  /* ---------- the menu: one big photo per list, the list in a glass panel over it ---------- */
   const MENU = {
-    hot: { img: 'hot', alt: 'Black coffee pouring into a black cup', cap: 'Start with what is in your kitchen.', labels: ['No machine', 'With machine'] },
-    cold: { img: 'cold', alt: 'Milk pouring into a tall glass of iced coffee', cap: 'Jar shakes, whipped foam and slow cold brew.', labels: ['No machine', 'With machine'] },
-    snacks: { img: 'snacks', alt: 'Cookies on a wooden board with a mug and a French press', cap: 'Vegetarian, egg-free, made on a tawa or in an oven.', labels: ['No oven', 'Oven or microwave'] },
-    pairs: { img: 'pairs', alt: 'Croissants on a plate with a milk coffee', cap: 'A coffee and a bite that belong together.' }
+    hot: { title: 'Hot coffee', img: 'm-hot', pos: '50% 62%', alt: 'A glass of espresso on a dark wooden table', cap: 'Start with what is in your kitchen, or bring out the machine.', labels: ['No machine', 'With machine'] },
+    cold: { title: 'Cold coffee', img: 'm-cold', pos: '50% 48%', alt: 'Two glasses of iced coffee on wooden coasters with coffee beans', cap: 'Jar shakes, whipped foam, slow cold brew and espresso on ice.', labels: ['No machine', 'With machine'] },
+    snacks: { title: 'Snacks', img: 'm-snacks', pos: '50% 68%', alt: 'A stack of chocolate chip cookies on a dark plate', cap: 'Vegetarian and egg-free, made on a tawa or in an oven.', labels: ['No oven', 'Oven or microwave'] },
+    pairs: { title: 'Perfect pairs', img: 'm-pairs', pos: '55% 80%', alt: 'A cup of black coffee and a pastry in a beam of light on a dark table', cap: 'A coffee and a bite that belong together.' }
   };
-  const mnTabs = $('#mnTabs'), mnSeg = $('#mnSeg'), mnL = $('#mnL'), mnR = $('#mnR'), mnImg = $('#mnImg'), mnCap = $('#mnCap');
+  const mnTabs = $('#mnTabs'), mnSeg = $('#mnSeg'), mnL = $('#mnL'), mnImg = $('#mnImg'), mnCap = $('#mnCap'), mnTitle = $('#mnTitle'), mnKick = $('#mnKick'), mnStage = $('#mnStage');
   let mKey = 'hot', mGrp = 'a';
-  const item = (attrs, name, time, desc) => `<li><button class="mn-item" ${attrs}><span class="mn-row"><span class="mn-name">${name}</span><span class="mn-dots"></span><span class="mn-time">${time}</span></span><span class="mn-desc">${desc}</span></button></li>`;
+  const gearIc = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h8v4.5A2.5 2.5 0 0 1 8.5 13h-3A2.5 2.5 0 0 1 3 10.5zM11 7h1.2a1.8 1.8 0 0 1 0 3.6H11M5 2.5v1.6M8 2.5v1.6"/></svg>';
+  const item = (attrs, name, time, gear, desc) => `<li><button class="mn-item" ${attrs}><span class="mn-row"><span class="mn-name">${name}</span><span class="mn-dots"></span><span class="mn-time">${time}</span></span><span class="mn-gear">${gearIc}${gear}</span><span class="mn-desc">${desc}</span></button></li>`;
   const renderMenu = animate => {
     const m = MENU[mKey];
     let rows;
-    if (mKey === 'pairs') rows = D.pairs.map((p, i) => { const c = byId(p.coffee), s = byId(p.snack); return item(`data-pair="${i}"`, `${c.name} <i>+</i> ${s.name}`, c.time, p.why); });
-    else rows = D.recipes[mKey][mGrp].map(r => item(`data-id="${r.id}"`, r.name, r.time, r.desc));
-    const half = Math.ceil(rows.length / 2);
-    mnL.innerHTML = rows.slice(0, half).join(''); mnR.innerHTML = rows.slice(half).join('');
-    mnSeg.innerHTML = m.labels ? `<button data-g="a" class="${mGrp === 'a' ? 'on' : ''}">${m.labels[0]}</button><span>·</span><button data-g="b" class="${mGrp === 'b' ? 'on' : ''}">${m.labels[1]}</button>` : '';
+    if (mKey === 'pairs') rows = D.pairs.map((p, i) => { const c = byId(p.coffee), s = byId(p.snack); return item(`data-pair="${i}"`, `${c.name} <i>+</i> ${s.name}`, c.time, c.gear, p.why); });
+    else rows = D.recipes[mKey][mGrp].map(r => item(`data-id="${r.id}"`, r.name, r.time, r.gear, r.desc));
+    mnL.innerHTML = rows.join('');
+    mnSeg.innerHTML = m.labels ? m.labels.map((l, i) => { const g = 'ab'[i]; return `<button type="button" data-g="${g}" class="${mGrp === g ? 'on' : ''}" aria-pressed="${mGrp === g}">${l}<small>${D.recipes[mKey][g].length}</small></button>`; }).join('') : '';
+    mnTitle.textContent = m.title;
+    mnKick.textContent = m.labels ? (mGrp === 'a' ? m.labels[0] : m.labels[1]) : `${D.pairs.length} pairings`;
     mnCap.textContent = m.cap;
     const src = `images/dk/${m.img}.webp`;
     if (!mnImg.src.endsWith(src)) {
       mnImg.style.opacity = 0;
-      const im = new Image(); im.onload = im.onerror = () => { mnImg.src = src; mnImg.alt = m.alt; mnImg.style.opacity = 1; }; im.src = src;
+      const im = new Image(); im.onload = im.onerror = () => { mnImg.src = src; mnImg.alt = m.alt; mnImg.style.objectPosition = m.pos; mnImg.style.opacity = 1; }; im.src = src;
+    } else mnImg.style.objectPosition = m.pos;
+    if (animate && hasG && !reduce) {
+      G.fromTo($$('.mn-item', mnStage), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .03, ease: 'power3.out' });
+      G.fromTo($$('.mn-over > *', mnStage), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .06, ease: 'power3.out' });
     }
-    if (animate && hasG && !reduce) G.fromTo($$('.mn-item', $('.mn-grid')), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .03, ease: 'power3.out' });
   };
   const setTab = (k, animate) => {
     if (!MENU[k]) return; mKey = k; mGrp = 'a';
@@ -105,7 +110,7 @@
   };
   mnTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.k !== mKey) { setTab(b.dataset.k, true); history.replaceState(null, '', '#recipes-' + b.dataset.k); } });
   mnSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.g === mGrp) return; mGrp = b.dataset.g; renderMenu(true); });
-  $('.mn-grid').addEventListener('click', e => {
+  mnL.addEventListener('click', e => {
     const b = e.target.closest('.mn-item'); if (!b) return;
     if (b.dataset.id) openModal([b.dataset.id]);
     else { const p = D.pairs[+b.dataset.pair]; openModal([p.coffee, p.snack], p); }
@@ -175,7 +180,20 @@
     const el = $(t); if (el) scrollToEl(el);
   };
   document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); const wasOpen = menuOv.classList.contains('open'); closeMenu(); if (wasOpen) setTimeout(() => go(a.dataset.go), 60); else go(a.dataset.go); });
-  { const m = /^#recipes-(hot|cold|snacks|pairs)$/.exec(location.hash); if (m) { setTab(m[1], false); addEventListener('load', () => scrollToEl($('#recipes'), true)); } }
+  /* opened from a link such as #recipes-cold or #origins: jump there and show what is on screen */
+  {
+    const m = /^#recipes-(hot|cold|snacks|pairs)$/.exec(location.hash);
+    const target = m ? $('#recipes') : (/^#[a-z]+$/.test(location.hash) && location.hash !== '#top' ? $(location.hash) : null);
+    if (m) setTab(m[1], false);
+    if (target) addEventListener('load', () => {
+      try { scrollToEl(target, true); } catch (e) { scrollTo(0, target.getBoundingClientRect().top + scrollY - 70); }
+      if (hasG && !reduce) setTimeout(() => {
+        const seen = $$('.rv').filter(el => !el._rv && el.getBoundingClientRect().top < innerHeight * .95); seen.forEach(e => e._rv = 1);
+        G.to(seen, { opacity: 1, y: 0, duration: .9, stagger: .06, ease: 'power3.out', overwrite: true });
+        if (target.id === 'recipes') G.fromTo($$('.mn-item', mnStage), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .03, ease: 'power3.out' });
+      }, 120);
+    });
+  }
 
   /* ---------- no animation library: show everything ---------- */
   if (!hasG) { document.documentElement.classList.remove('js'); $$('#molSvg .bonds path').forEach(p => p.style.strokeDashoffset = 0); return; }
@@ -205,11 +223,12 @@
 
   /* ---------- quiet reveals ---------- */
   G.set('.rv', { y: 40 });
-  ScrollTrigger.batch('.rv', { start: 'top 88%', once: true, onEnter: els => G.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: .1, ease: 'power3.out', overwrite: true }) });
+  /* no `once` here: killing many triggers in one big jump (a #link on load) breaks ScrollTrigger */
+  ScrollTrigger.batch('.rv', { start: 'top 88%', onEnter: els => { els = els.filter(e => !e._rv); els.forEach(e => e._rv = 1); if (els.length) G.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: .1, ease: 'power3.out', overwrite: true }); } });
   /* every section divider draws itself */
   $$('main .divider').forEach(d => {
     if (d.closest('.h-copy')) return;
-    G.timeline({ scrollTrigger: { trigger: d, start: 'top 90%', once: true } })
+    G.timeline({ scrollTrigger: { trigger: d, start: 'top 90%', toggleActions: 'play none none none' } })
       .from($$('i', d), { scaleX: 0, duration: 1.1, ease: 'power2.inOut' }, .15)
       .from($('svg', d), { scale: 0, rotation: -120, duration: .9, ease: 'back.out(2)' }, .3);
   });
@@ -217,9 +236,10 @@
   /* ---------- photo bands: slow parallax ---------- */
   $$('.band').forEach(b => G.fromTo($('.bn-img', b), { yPercent: -9 }, { yPercent: 9, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: true } }));
 
-  /* ---------- menu photo frame ---------- */
-  G.from('.mn-fig .s-frame', { scale: .9, opacity: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '.mn-fig', start: 'top 80%', once: true } });
-  ScrollTrigger.create({ trigger: '.mn-grid', start: 'top 85%', once: true, onEnter: () => G.fromTo($$('.mn-item', $('.mn-grid')), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .04, ease: 'power3.out' }) });
+  /* ---------- menu: the big photo settles as you scroll, the list rises in ---------- */
+  G.fromTo('#mnImg', { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.mn-bg', start: 'top bottom', end: 'bottom 40%', scrub: true } });
+  let mnShown = false;
+  ScrollTrigger.create({ trigger: '.mn-panel', start: 'top 88%', onEnter: () => !mnShown && (mnShown = true) && G.fromTo($$('.mn-item', mnStage), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .035, ease: 'power3.out' }) });
 
   /* ---------- science: the caffeine molecule draws as you scroll ---------- */
   const bonds = $$('#molSvg .bonds path'), atoms = $$('#molSvg .atoms text'), molName = $('#molName'), molFormula = $('#molFormula');
