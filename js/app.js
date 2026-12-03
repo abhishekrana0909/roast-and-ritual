@@ -177,6 +177,94 @@
   document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); const wasOpen = menuOv.classList.contains('open'); closeMenu(); if (wasOpen) setTimeout(() => go(a.dataset.go), 60); else go(a.dataset.go); });
   { const m = /^#recipes-(hot|cold|snacks|pairs)$/.exec(location.hash); if (m) { setTab(m[1], false); addEventListener('load', () => scrollToEl($('#recipes'), true)); } }
 
+  /* ---------- grind, pour, serve: four short films played by the scroll ---------- */
+  const story = () => {
+    const root = $('#story'); if (!root) return;
+    const cv = $('#stCanvas'), ctx = cv.getContext('2d'), steps = $$('.st-step', root), rail = $$('#stRail button');
+    /* frames, scroll weight, and where the subject sits in the picture */
+    const SC = [
+      { dir: 's1', n: 56, len: 1, fx: .47, fy: .5 },
+      { dir: 's2', n: 60, len: 1, fx: .44, fy: .5 },
+      { dir: 's3', n: 84, len: 1.5, fx: .5, fy: .42 },
+      { dir: 's4', n: 60, len: 1.1, fx: .51, fy: .46 }
+    ];
+    const total = SC.reduce((a, s) => a + s.len, 0);
+    SC.reduce((a, s) => { s.a = a / total; s.b = (a + s.len) / total; s.img = []; return a + s.len; }, 0);
+    const src = (s, i) => `images/story/${s.dir}/${String(i).padStart(3, '0')}.webp?v=1`;
+    if (!ctx || !hasG || reduce) {
+      steps.forEach((el, i) => { const im = new Image(); im.className = 'st-still'; im.loading = 'lazy'; im.alt = ''; im.width = 1440; im.height = 810; im.src = src(SC[i], Math.floor(SC[i].n * .7)); el.prepend(im); });
+      return;
+    }
+    root.classList.add('st-live');
+    const small = matchMedia('(max-width:700px)').matches, saver = navigator.connection && navigator.connection.saveData;
+    const every = saver ? 3 : small ? 2 : 1;
+    let p = 0, cur = 0, shown = '';
+
+    const ready = (s, i) => s.img[i] && s.img[i].complete && s.img[i].naturalWidth;
+    const nearest = (s, i) => { for (let d = 0; d < s.n; d++) { if (ready(s, i - d)) return s.img[i - d]; if (ready(s, i + d)) return s.img[i + d]; } return null; };
+    const paint = (s, im, alpha) => {
+      const W = cv.width, H = cv.height, k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(im, clamp(W / 2 - s.fx * w, W - w, 0), clamp(H / 2 - s.fy * h, H - h, 0), w, h);
+      ctx.globalAlpha = 1;
+    };
+    const draw = force => {
+      const s = SC[cur], q = clamp((p - s.a) / (s.b - s.a), 0, 1);
+      const play = clamp(q / .9, 0, 1), i = Math.round(play * (s.n - 1));
+      const next = SC[cur + 1], fade = next ? clamp((q - .9) / .1, 0, 1) : 0;
+      const a = nearest(s, i), b = fade ? nearest(next, 0) : null;
+      if (!a) return;
+      const key = `${a.src}|${b ? fade.toFixed(2) : ''}|${cv.width}x${cv.height}`;
+      if (!force && key === shown) return; shown = key;
+      paint(s, a, 1);
+      if (b) paint(next, b, fade);
+    };
+    const meter = (name, v) => $$(`[data-m="${name}"]`, root).forEach(e => { if (e.textContent !== String(v)) e.textContent = v; });
+    const render = v => {
+      p = v;
+      let k = SC.findIndex(s => p < s.b); if (k < 0) k = SC.length - 1;
+      cur = k;
+      steps.forEach((el, i) => el.classList.toggle('on', i === k));
+      SC.forEach((s, i) => { const q = clamp((p - s.a) / (s.b - s.a), 0, 1); rail[i].style.setProperty('--p', q.toFixed(3)); rail[i].classList.toggle('on', i === k); });
+      const part = i => clamp((p - SC[i].a) / (SC[i].b - SC[i].a) / .9, 0, 1);
+      meter('dose', Math.round(18 * clamp(part(1) / .8, 0, 1)));
+      meter('time', Math.round(28 * part(2)));
+      meter('yield', Math.round(36 * clamp((part(2) - .08) / .92, 0, 1)));
+      meter('bar', Math.round(9 * clamp(part(2) / .12, 0, 1)));
+      draw(false);
+    };
+    const size = () => {
+      const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+      if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; draw(true); }
+    };
+
+    /* load one film after another, first frames spread out so scrubbing works early */
+    const load = (s, i) => new Promise(done => { const im = new Image(); im.decoding = 'async'; im.onload = () => { if (s === SC[cur] || s === SC[cur + 1]) draw(true); done(); }; im.onerror = done; s.img[i] = im; im.src = src(s, i); });
+    const loadScene = async s => {
+      const want = []; for (let i = 0; i < s.n; i += every) want.push(i);
+      if (want[want.length - 1] !== s.n - 1) want.push(s.n - 1);
+      const first = want.filter((_, j) => j % 6 === 0), rest = want.filter((_, j) => j % 6 !== 0);
+      await Promise.all(first.map(i => load(s, i)));
+      for (let j = 0; j < rest.length; j += 6) await Promise.all(rest.slice(j, j + 6).map(i => load(s, i)));
+    };
+    let started = false;
+    const start = async () => { if (started) return; started = true; for (const s of SC) await loadScene(s); };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '150% 0px' });
+      io.observe(root);
+    } else start();
+
+    const proxy = { v: 0 };
+    const tween = G.to(proxy, { v: 1, ease: 'none', onUpdate: () => render(proxy.v), scrollTrigger: { trigger: '#stTrack', start: 'top top', end: 'bottom bottom', scrub: .35, onToggle: st => document.body.classList.toggle('in-story', st.isActive) } });
+    rail.forEach((b, i) => b.addEventListener('click', () => {
+      const st = tween.scrollTrigger, y = st.start + (SC[i].a + (SC[i].b - SC[i].a) * .45) * (st.end - st.start);
+      if (state.lenis) state.lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: 'smooth' });
+    }));
+    if ('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else addEventListener('resize', size);
+    size(); render(0);
+  };
+  story();
+
   /* ---------- no animation library: show everything ---------- */
   if (!hasG) { document.documentElement.classList.remove('js'); $$('#molSvg .bonds path').forEach(p => p.style.strokeDashoffset = 0); return; }
   if (reduce) { G.set('.rv', { opacity: 1 }); return; }

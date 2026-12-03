@@ -1,4 +1,4 @@
-/* Photo credits. Every photo on the site is from Pexels (free to use under the Pexels License). */
+/* Photo credits. Every photo and video on the site is from Pexels (free to use under the Pexels License). */
 window.RR_CREDITS = [
   ['Hero beans', 'Roasted coffee beans on a white background', 'Felix Haumann', 'https://www.pexels.com/photo/roasted-coffee-beans-on-a-white-background-6728979/'],
   ['Hero cup', 'Cup of coffee and chocolate shell on a saucer', 'Şeymanur Küçükçelik', 'https://www.pexels.com/photo/cup-of-coffee-and-chocolate-shell-on-a-saucer-17998982/'],
@@ -15,5 +15,9 @@ window.RR_CREDITS = [
   ['Snacks', 'Cup of coffee with cookies', 'el jusuf', 'https://www.pexels.com/photo/cup-of-coffee-with-cookies-15507878/'],
   ['Perfect pairs', 'Latte with heart art and cookies', 'Karen Susi', 'https://www.pexels.com/photo/latte-with-heart-art-and-chocolate-chip-cookies-39336681/'],
   ['Ethiopia', 'Woman grinding coffee beans', 'Lan Yao', 'https://www.pexels.com/photo/woman-grinding-coffee-beans-6742970/'],
-  ['Pour-over', 'Water poured over coffee in a filter', 'Brunxs', 'https://www.pexels.com/photo/water-poured-over-coffee-in-filter-in-drip-coffee-maker-20513594/']
+  ['Pour-over', 'Water poured over coffee in a filter', 'Brunxs', 'https://www.pexels.com/photo/water-poured-over-coffee-in-filter-in-drip-coffee-maker-20513594/'],
+  ['Video: beans', 'Person pouring coffee beans on a coffee maker', 'Kelly', 'https://www.pexels.com/video/person-poring-coffee-beans-on-a-coffee-maker-2849950/'],
+  ['Video: grind', 'A coffee bean grinder machine', 'Kelly', 'https://www.pexels.com/video/a-coffee-bean-grinder-machine-2849951/'],
+  ['Video: pour', 'Coffee machine dispensing coffee', 'Coverr', 'https://www.pexels.com/video/coffee-machine-dispensing-coffee-853761/'],
+  ['Video: serve', 'A barista serving coffee in a glass cup', 'Pavel Danilyuk', 'https://www.pexels.com/video/a-female-barista-serving-coffee-on-a-glass-cup-6602055/']
 ];
