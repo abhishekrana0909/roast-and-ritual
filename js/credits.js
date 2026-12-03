@@ -1,19 +1,9 @@
 /* Photo credits. Every photo on the site is from Pexels (free to use under the Pexels License). */
 window.RR_CREDITS = [
-  ['Hero beans', 'Roasted coffee beans on a white background', 'Felix Haumann', 'https://www.pexels.com/photo/roasted-coffee-beans-on-a-white-background-6728979/'],
-  ['Hero cup', 'Cup of coffee and chocolate shell on a saucer', 'Şeymanur Küçükçelik', 'https://www.pexels.com/photo/cup-of-coffee-and-chocolate-shell-on-a-saucer-17998982/'],
-  ['Single beans', 'Brown coffee beans on white surface', 'Polina Tankilevitch', 'https://www.pexels.com/photo/brown-coffee-beans-on-white-surface-4109751/'],
-  ['Cherry', 'Close-up of red berries on a branch', 'Michael Burrows', 'https://www.pexels.com/photo/close-up-of-red-berries-on-a-branch-7125698/'],
-  ['Process', 'Seeds on tables in village', 'Imanishimwe regis', 'https://www.pexels.com/photo/seeds-on-tables-in-village-17366133/'],
-  ['Roast', 'Freshly roasted coffee beans cooling', 'Alejandro Aznar', 'https://www.pexels.com/photo/freshly-roasted-coffee-beans-cooling-process-31890552/'],
-  ['Brew', 'Close up of brewing coffee', 'Esra Erdem', 'https://www.pexels.com/photo/close-up-of-brewing-coffee-19723762/'],
-  ['The journey', 'Bowl of fresh coffee fruits', 'aleinad _0222', 'https://www.pexels.com/photo/bowl-of-a-fresh-coffee-fruits-13802103/'],
-  ['Six origins', 'Red and yellow coffee berries on branch', 'Daniel Reche', 'https://www.pexels.com/photo/red-and-yellow-coffee-berries-on-branch-1556665/'],
-  ['The menu', 'Close up shot of a shot glass', 'Mike Jones', 'https://www.pexels.com/photo/close-up-shot-of-a-shot-glass-9052283/'],
-  ['Hot coffee', 'Close-up shot of a coffee in a white cup', 'Shameel mukkath', 'https://www.pexels.com/photo/close-up-shot-of-a-coffee-in-a-white-cup-11160148/'],
-  ['Cold coffee', 'Cream pouring into glass with iced coffee', 'Eiliv Aceron', 'https://www.pexels.com/photo/cream-pouring-into-glass-with-iced-coffee-on-table-6895939/'],
-  ['Snacks', 'Cup of coffee with cookies', 'el jusuf', 'https://www.pexels.com/photo/cup-of-coffee-with-cookies-15507878/'],
-  ['Perfect pairs', 'Latte with heart art and cookies', 'Karen Susi', 'https://www.pexels.com/photo/latte-with-heart-art-and-chocolate-chip-cookies-39336681/'],
-  ['Ethiopia', 'Woman grinding coffee beans', 'Lan Yao', 'https://www.pexels.com/photo/woman-grinding-coffee-beans-6742970/'],
-  ['Pour-over', 'Water poured over coffee in a filter', 'Brunxs', 'https://www.pexels.com/photo/water-poured-over-coffee-in-filter-in-drip-coffee-maker-20513594/']
+  ['Hero', 'Dark coffee scene with a ceramic mug', 'Natalie Goodwin', 'https://www.pexels.com/photo/dark-aesthetic-coffee-scene-with-ceramic-mug-33889175/'],
+  ['Hot coffee', 'Coffee pouring into a black and white mug', 'Lood Goosen', 'https://www.pexels.com/photo/brown-liquid-pouring-on-black-and-white-ceramic-mug-selective-color-photography-1235706/'],
+  ['Cold coffee', 'Milk being poured into iced coffee', 'Skyler Ewing', 'https://www.pexels.com/photo/milk-being-poured-into-iced-coffee-in-tall-glass-on-dark-background-10540638/'],
+  ['Snacks', 'Cookies on a wooden tray', 'Alejandro Aznar', 'https://www.pexels.com/photo/the-cookies-on-wooden-tray-12557753/'],
+  ['Perfect pairs', 'Croissants on a plate', 'Sergei Bezborodov', 'https://www.pexels.com/photo/a-close-up-shot-of-croissants-on-a-plate-4482315/'],
+  ['Your turn', 'Spoons with roasted beans and ground coffee', 'Ileana Ramona Nae', 'https://www.pexels.com/photo/photo-of-spoons-with-roasted-coffee-beans-and-ground-coffee-6332250/']
 ];

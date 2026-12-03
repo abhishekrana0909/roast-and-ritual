@@ -1,4 +1,4 @@
-/* Roast & Ritual: a coffee house on kraft paper. GSAP + ScrollTrigger + Lenis. */
+/* Roast & Ritual: a dark coffee house. GSAP + ScrollTrigger + Lenis. */
 (() => {
   const D = window.RR;
   const $ = (s, r = document) => r.querySelector(s);
@@ -74,10 +74,10 @@
 
   /* ---------- the menu: four lists, a photo in the middle ---------- */
   const MENU = {
-    hot: { img: 'm-hot', alt: 'A white cup of black coffee on a saucer beside roasted beans', cap: 'Start with what is in your kitchen.', labels: ['No machine', 'With machine'] },
-    cold: { img: 'm-cold', alt: 'Cream pouring into a glass of iced coffee', cap: 'Jar shakes, whipped foam and slow cold brew.', labels: ['No machine', 'With machine'] },
-    snacks: { img: 'm-snacks', alt: 'A cup of coffee with biscuits on a wooden tray', cap: 'Vegetarian, egg-free, made on a tawa or in an oven.', labels: ['No oven', 'Oven or microwave'] },
-    pairs: { img: 'm-pairs', alt: 'A latte with heart art next to cookies', cap: 'A coffee and a bite that belong together.' }
+    hot: { img: 'hot', alt: 'Black coffee pouring into a black cup', cap: 'Start with what is in your kitchen.', labels: ['No machine', 'With machine'] },
+    cold: { img: 'cold', alt: 'Milk pouring into a tall glass of iced coffee', cap: 'Jar shakes, whipped foam and slow cold brew.', labels: ['No machine', 'With machine'] },
+    snacks: { img: 'snacks', alt: 'Cookies on a wooden board with a mug and a French press', cap: 'Vegetarian, egg-free, made on a tawa or in an oven.', labels: ['No oven', 'Oven or microwave'] },
+    pairs: { img: 'pairs', alt: 'Croissants on a plate with a milk coffee', cap: 'A coffee and a bite that belong together.' }
   };
   const mnTabs = $('#mnTabs'), mnSeg = $('#mnSeg'), mnL = $('#mnL'), mnR = $('#mnR'), mnImg = $('#mnImg'), mnCap = $('#mnCap');
   let mKey = 'hot', mGrp = 'a';
@@ -91,7 +91,7 @@
     mnL.innerHTML = rows.slice(0, half).join(''); mnR.innerHTML = rows.slice(half).join('');
     mnSeg.innerHTML = m.labels ? `<button data-g="a" class="${mGrp === 'a' ? 'on' : ''}">${m.labels[0]}</button><span>·</span><button data-g="b" class="${mGrp === 'b' ? 'on' : ''}">${m.labels[1]}</button>` : '';
     mnCap.textContent = m.cap;
-    const src = `images/px/${m.img}.webp`;
+    const src = `images/dk/${m.img}.webp`;
     if (!mnImg.src.endsWith(src)) {
       mnImg.style.opacity = 0;
       const im = new Image(); im.onload = im.onerror = () => { mnImg.src = src; mnImg.alt = m.alt; mnImg.style.opacity = 1; }; im.src = src;
@@ -181,21 +181,16 @@
   if (!hasG) { document.documentElement.classList.remove('js'); $$('#molSvg .bonds path').forEach(p => p.style.strokeDashoffset = 0); return; }
   if (reduce) { G.set('.rv', { opacity: 1 }); return; }
 
-  /* ---------- hero: the table is set ---------- */
-  G.set('.fb img', { rotation: i => [-24, 38, -62, 14, 80][i] || 0 });
+  /* ---------- hero: the lights come up ---------- */
   const intro = G.timeline({ defaults: { ease: 'power3.out' }, delay: .1 });
-  intro.from('.hb', { x: -180, y: 80, rotation: -10, opacity: 0, duration: 1.8 }, 0)
-    .from('.hc', { x: 200, y: -30, rotation: 48, opacity: 0, duration: 1.9 }, .1)
+  intro.from('.hero-img', { scale: 1.16, opacity: 0, duration: 2.4, ease: 'expo.out' }, 0)
     .from('.h-eye', { y: 20, opacity: 0, duration: 1 }, .45)
-    .from('.h-title .ln', { y: 46, opacity: 0, letterSpacing: '.42em', duration: 1.5, stagger: .14, ease: 'expo.out' }, .5)
+    .from('.h-title .ln', { y: 46, opacity: 0, letterSpacing: '.34em', duration: 1.5, stagger: .14, ease: 'expo.out' }, .5)
     .from('.h-copy .divider i', { scaleX: 0, duration: 1.1, ease: 'power2.inOut' }, .95)
     .from('.h-copy .divider svg', { scale: 0, rotation: -120, duration: .9, ease: 'back.out(2)' }, 1.05)
     .from('.h-sub, .h-cta', { y: 24, opacity: 0, duration: 1, stagger: .12 }, 1.15)
-    .from('.fb', { scale: 0, opacity: 0, duration: 1, stagger: .09, ease: 'back.out(2.2)' }, .9)
     .from('.h-scroll', { opacity: 0, duration: 1 }, 1.6);
-  /* beans drift on their own */
-  $$('.fb img').forEach((im, i) => G.to(im, { y: i % 2 ? 10 : -12, rotation: `+=${i % 2 ? 14 : -12}`, duration: 3.2 + i * .45, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
-  /* the scene answers the pointer */
+  /* the photograph answers the pointer */
   if (fine) {
     const movers = $$('.hero .pm').map(el => ({ d: +el.dataset.d, x: G.quickTo(el, 'x', { duration: 1.1, ease: 'power3.out' }), y: G.quickTo(el, 'y', { duration: 1.1, ease: 'power3.out' }) }));
     $('#hero').addEventListener('pointermove', e => {
@@ -203,13 +198,10 @@
       movers.forEach(m => { m.x(nx * m.d); m.y(ny * m.d); });
     });
   }
-  /* scroll: the cup turns, the beans slide away, the words lift */
+  /* scroll: the photograph sinks, the words lift away */
   const hs = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true };
-  G.to('.hc-img', { rotation: 34, ease: 'none', scrollTrigger: hs });
-  G.to('.hc', { yPercent: 26, ease: 'none', scrollTrigger: hs });
-  G.to('.hb', { yPercent: -16, ease: 'none', scrollTrigger: hs });
-  $$('.fb').forEach((f, i) => G.to(f, { yPercent: -(140 + i * 90), ease: 'none', scrollTrigger: hs }));
-  G.to('.h-copy', { yPercent: 18, opacity: .15, ease: 'none', scrollTrigger: { ...hs, start: 'top top', end: 'bottom 20%' } });
+  G.to('.h-bg', { yPercent: 14, ease: 'none', scrollTrigger: hs });
+  G.to('.h-copy', { yPercent: 18, opacity: .15, ease: 'none', scrollTrigger: { ...hs, end: 'bottom 20%' } });
 
   /* ---------- quiet reveals ---------- */
   G.set('.rv', { y: 40 });
@@ -220,16 +212,6 @@
     G.timeline({ scrollTrigger: { trigger: d, start: 'top 90%', once: true } })
       .from($$('i', d), { scaleX: 0, duration: 1.1, ease: 'power2.inOut' }, .15)
       .from($('svg', d), { scale: 0, rotation: -120, duration: .9, ease: 'back.out(2)' }, .3);
-  });
-
-  /* ---------- journey: photos open like a curtain, frames slide into place ---------- */
-  $$('.step').forEach((s, i) => {
-    const clip = $('.s-clip', s), img = $('img', clip), frame = $('.s-frame', s), dir = i % 2 ? 1 : -1;
-    G.timeline({ scrollTrigger: { trigger: s, start: 'top 78%', once: true } })
-      .fromTo(clip, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }, 0)
-      .from(img, { scale: 1.3, duration: 2, ease: 'expo.out' }, .2)
-      .from(frame, { x: 26 * dir, y: -26, opacity: 0, duration: 1.4, ease: 'power3.out' }, .6);
-    G.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
   /* ---------- photo bands: slow parallax ---------- */
