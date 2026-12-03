@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&family=Noto+Sans+Ethiopic:wght@500&display=swap">
 <link rel="preload" as="image" href="images/px/hero-cup.webp"><link rel="preload" as="image" href="images/px/hero-beans.webp">
-<link rel="stylesheet" href="css/style.css?v=story1">
+<link rel="stylesheet" href="css/style.css?v=kraft2">
 <script>document.documentElement.classList.add('js')</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.min.js"}}</script>
 </head>
@@ -61,49 +61,7 @@
     <p class="h-sub">Six origins, <span data-n="coffees"></span> home recipes and <span data-n="snacks"></span> vegetarian bites, brewed the way the world does it.</p>
     <div class="h-cta"><a class="btn dark" href="#recipes" data-go="#recipes">View the menu</a><a class="btn" href="#journey" data-go="#journey">Our story</a></div>
   </div>
-  <a class="h-scroll" href="#story" data-go="#story"><span>Scroll</span><i></i></a>
-</section>
-
-<section class="story" id="story" aria-label="How one cup is made">
-  <div class="wrap">
-    <header class="sh rv"><p class="eye">At the counter</p><h2>Grind. Pour. Serve.</h2><div class="divider"><i></i><svg><use href="#bean"/></svg><i></i></div><p class="lead">Scroll slowly and watch one cup come together, from whole beans to the glass on the counter.</p></header>
-  </div>
-  <div class="st-track" id="stTrack">
-    <div class="st-stick">
-      <div class="st-stage">
-        <div class="st-screen"><canvas id="stCanvas" role="img" aria-label="Coffee beans poured into a grinder, ground, brewed into a glass and served at the counter"></canvas></div>
-        <div class="st-card">
-          <article class="st-step on" data-s="s1">
-            <p class="st-k"><span>01</span> Whole beans</p>
-            <h3>It starts whole</h3>
-            <p class="st-p">Beans stay whole until the last minute. Roasted coffee tastes best a few days after roasting, kept airtight and away from light.</p>
-            <dl class="st-specs"><div><dt>Rest after roast</dt><dd>5–14 days</dd></div><div><dt>Store</dt><dd>Airtight, dark</dd></div></dl>
-          </article>
-          <article class="st-step" data-s="s2">
-            <p class="st-k"><span>02</span> The grind</p>
-            <h3>Ground to order</h3>
-            <p class="st-p">A burr grinder crushes the beans into fine, even grains. Aroma fades fast, so the coffee goes straight into the portafilter.</p>
-            <dl class="st-specs"><div><dt>Dose</dt><dd><b data-m="dose">18</b> g</dd></div><div><dt>Grind</dt><dd>Fine</dd></div></dl>
-          </article>
-          <article class="st-step" data-s="s3">
-            <p class="st-k"><span>03</span> The pour</p>
-            <h3>Golden seconds</h3>
-            <p class="st-p">Hot water is pushed through the packed coffee. It runs dark, turns honey gold and settles under a layer of crema.</p>
-            <dl class="st-specs"><div><dt>Time</dt><dd><b data-m="time">28</b> s</dd></div><div><dt>In the glass</dt><dd><b data-m="yield">36</b> g</dd></div><div><dt>Pressure</dt><dd><b data-m="bar">9</b> bar</dd></div><div><dt>Water</dt><dd>93 °C</dd></div></dl>
-          </article>
-          <article class="st-step" data-s="s4">
-            <p class="st-k"><span>04</span> Served</p>
-            <h3>Made for you</h3>
-            <p class="st-p">Silky steamed milk turns the espresso into a latte, set down in a glass and ready for the first sip.</p>
-            <dl class="st-specs"><div><dt>Milk</dt><dd>150 ml</dd></div><div><dt>Milk heat</dt><dd>60–65 °C</dd></div></dl>
-            <a class="btn sm" href="#recipes-hot" data-go="tab:hot">Find your recipe</a>
-          </article>
-        </div>
-        <ol class="st-rail" id="stRail"><li><button type="button" data-i="0"><span>Beans</span><i></i></button></li><li><button type="button" data-i="1"><span>Grind</span><i></i></button></li><li><button type="button" data-i="2"><span>Pour</span><i></i></button></li><li><button type="button" data-i="3"><span>Serve</span><i></i></button></li></ol>
-      </div>
-    </div>
-  </div>
-  <p class="st-note wrap">Figures describe a typical double shot. Every bean and machine differs.</p>
+  <a class="h-scroll" href="#intro" data-go="#intro"><span>Scroll</span><i></i></a>
 </section>
 
 <section class="cards" id="intro">
@@ -239,7 +197,7 @@
     <div class="ft-col"><b>Good to know</b><p>Every recipe is vegetarian and egg-free. Caffeine figures are approximate and vary by cup.</p></div>
   </div>
   <div class="wrap">
-    <details class="credits"><summary>Photo and video credits</summary><ul id="creditList"></ul></details>
+    <details class="credits"><summary>Photo credits</summary><ul id="creditList"></ul></details>
     <div class="ft-bottom"><span>Roast &amp; Ritual · Coffee Flavors Across Continents</span><span>By DWON</span></div>
   </div>
 </footer>
@@ -251,11 +209,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/data.js?v=story1"></script>
-<script src="js/more.js?v=story1"></script>
-<script src="js/credits.js?v=story1"></script>
-<script src="js/globe-data.js?v=story1"></script>
-<script src="js/app.js?v=story1"></script>
-<script type="module" src="js/globe3d.js?v=story1"></script>
+<script src="js/data.js?v=kraft2"></script>
+<script src="js/more.js?v=kraft2"></script>
+<script src="js/credits.js?v=kraft2"></script>
+<script src="js/globe-data.js?v=kraft2"></script>
+<script src="js/app.js?v=kraft2"></script>
+<script type="module" src="js/globe3d.js?v=kraft2"></script>
 </body>
 </html>
